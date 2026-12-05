@@ -8,3 +8,4 @@ requests==2.32.3
 gunicorn==22.0.0
 pytest==8.3.2
 # For MySQL later: pip install pymysql  and set DATABASE_URL=mysql+pymysql://user:pass@host/db
+psycopg2-binary==2.9.9
