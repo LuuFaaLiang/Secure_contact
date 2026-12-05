@@ -1,0 +1,29 @@
+{% extends "admin_base.html" %}
+{% block title %}Messages · MessageBridge{% endblock %}
+{% block content %}
+<div class="row between"><h1>Messages</h1><a class="btn ghost" href="{{ url_for('admin.export', **args) }}">Export these to CSV</a></div>
+<form class="card filters" method="get">
+  <input name="q" placeholder="Search sender or subject" value="{{ args.q }}">
+  <select name="category"><option value="">All categories</option>{% for c in categories %}<option {{ 'selected' if args.category==c }}>{{ c }}</option>{% endfor %}</select>
+  <select name="status"><option value="">Any status</option>{% for c in statuses %}<option {{ 'selected' if args.status==c }}>{{ c }}</option>{% endfor %}</select>
+  <select name="telegram"><option value="">Any delivery</option>{% for c in tg %}<option {{ 'selected' if args.telegram==c }}>{{ c }}</option>{% endfor %}</select>
+  <input type="date" name="date_from" value="{{ args.date_from }}" aria-label="From"><input type="date" name="date_to" value="{{ args.date_to }}" aria-label="To">
+  <button class="btn">Filter</button><a class="btn ghost" href="{{ url_for('admin.messages') }}">Reset</a>
+</form>
+<div class="card scroll">
+{% if pg.items %}<table>
+<tr><th>From</th><th>Subject</th><th>Category</th><th>Status</th><th>Telegram</th><th></th></tr>
+{% for m in pg.items %}<tr class="{{ 'unread' if m.status=='unread' }}">
+<td>{{ m.sender_name }}<br><small class="muted">{{ m.sender_email }}</small></td>
+<td><a href="{{ url_for('admin.detail', mid=m.id) }}">{{ m.subject }}</a><br><small class="muted">{{ m.created_at.strftime('%Y-%m-%d %H:%M') }}</small></td>
+<td>{{ m.category }}</td><td><span class="pill {{ m.status }}">{{ m.status }}</span></td>
+<td><span class="pill tg-{{ m.telegram_status }}" title="{{ m.telegram_error or '' }}">{{ m.telegram_status }}</span></td>
+<td class="row"><a class="btn ghost sm" href="{{ url_for('admin.detail', mid=m.id) }}">Open</a>
+{% if m.telegram_status=='failed' %}<form method="post" action="{{ url_for('admin.retry', mid=m.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn ghost sm">Retry</button></form>{% endif %}</td></tr>{% endfor %}
+</table>
+<div class="row between pager"><span class="muted">Page {{ pg.page }} of {{ pg.pages or 1 }} · {{ pg.total }} messages</span>
+<span>{% if pg.has_prev %}<a class="btn ghost sm" href="{{ url_for('admin.messages', page=pg.prev_num, **args) }}">Previous</a>{% endif %}
+{% if pg.has_next %}<a class="btn ghost sm" href="{{ url_for('admin.messages', page=pg.next_num, **args) }}">Next</a>{% endif %}</span></div>
+{% else %}<div class="empty"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><circle cx="28" cy="28" r="16"/><path d="M40 40l14 14"/></svg><p>No messages match these filters.</p></div>{% endif %}
+</div>
+{% endblock %}

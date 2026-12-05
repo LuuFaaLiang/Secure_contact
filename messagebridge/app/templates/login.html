@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Admin login · MessageBridge{% endblock %}
+{% block body %}
+<main class="center"><form method="post" class="card narrow">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<h1>Admin sign in</h1>
+<label>Username<input name="username" autocomplete="username" required autofocus></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<button class="btn">Sign in</button><p><a href="{{ url_for('public.index') }}">Back to site</a></p></form></main>
+{% endblock %}

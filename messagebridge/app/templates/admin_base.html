@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block body_class %}admin{% endblock %}
+{% block body %}
+<aside class="side" id="side">
+  <a class="brand" href="{{ url_for('admin.dashboard') }}">Message<b>Bridge</b></a>
+  <a href="{{ url_for('admin.dashboard') }}">Overview</a>
+  <a href="{{ url_for('admin.messages') }}">Messages {% if unread_count %}<span class="badge">{{ unread_count }}</span>{% endif %}</a>
+  <a href="{{ url_for('admin.export') }}">Export CSV</a>
+  <button class="icon" id="theme" aria-label="Toggle dark mode">◐</button>
+  <form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn ghost">Sign out</button></form>
+</aside>
+<div class="content"><button class="icon menu" id="menu" aria-label="Menu">☰</button>{% block content %}{% endblock %}</div>
+{% endblock %}

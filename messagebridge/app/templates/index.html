@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block body %}
+<header class="nav wrap">
+  <a class="brand" href="#top">Message<b>Bridge</b></a>
+  <nav><a href="#contact">Contact</a><a href="#features">Features</a><a href="#faq">FAQ</a>
+  <button class="icon" id="theme" aria-label="Toggle dark mode">◐</button></nav>
+</header>
+<main id="top">
+<section class="hero wrap">
+  <div>
+    <h1>Every message reaches you the moment it’s sent.</h1>
+    <p class="lead">Visitors write on your site. MessageBridge saves it, pings your Telegram, and keeps the inbox organised so nothing slips through.</p>
+    <a class="btn" href="#contact">Write a message</a>
+  </div>
+  <div class="phone" aria-hidden="true">
+    <div class="tg"><b>📩 NEW CONTACT MESSAGE</b>
+    <p>👤 Name: Luu Faa Liang <br>📌 Category: Business Partnership<br>📝 Subject: Information Technology</p>
+    <p>💬 Hello, we’d like to discuss a partnership.</p><small>delivered 0.8s after submit</small></div>
+  </div>
+</section>
+
+<section id="contact" class="wrap split">
+  <div><h2>Send a message</h2><p class="muted">Questions, ideas, problems or praise. Pick a category so it reaches the right place.</p>
+    <div class="quick"><span class="muted">Quick feedback:</span>
+      <button type="button" class="chip" data-cat="Suggestions">Share an idea</button>
+      <button type="button" class="chip" data-cat="Complaints">Report a problem</button>
+      <button type="button" class="chip" data-cat="Technical Support">Get help</button></div>
+    <div id="thanks" class="card ok" hidden><h3>Message received</h3><p id="thanks-text"></p></div>
+  </div>
+  <form id="contact-form" class="card" novalidate>
+    <label>Full name <i>*</i><input name="name" maxlength="100" autocomplete="name" required><span class="err"></span></label>
+    <label>Email address <i>*</i><input name="email" type="email" maxlength="254" autocomplete="email" required><span class="err"></span></label>
+    <label>Category <i>*</i><select name="category">{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select><span class="err"></span></label>
+    <label>Subject <i>*</i><input name="subject" maxlength="150" required><span class="err"></span></label>
+    <label>Message <i>*</i><textarea name="message" rows="5" maxlength="2000" required></textarea>
+      <span class="err"></span><small class="muted"><span id="count">0</span>/2000</small></label>
+    <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" id="send"><span class="spin"></span><span class="t">Send message</span></button>
+  </form>
+</section>
+
+<section id="features" class="wrap">
+  <h2>What you get</h2>
+  <div class="grid">
+    <article><h3>Saved first, always</h3><p>Messages are stored before Telegram is contacted, so an outage never loses one.</p></article>
+    <article><h3>Instant Telegram alert</h3><p>A formatted notification lands in your private chat. Failed ones can be retried from the dashboard.</p></article>
+    <article><h3>Inbox you can run</h3><p>Search, filter, mark read or resolved, export to CSV.</p></article>
+    <article><h3>Charts that answer things</h3><p>Daily volume, categories and monthly trends at a glance.</p></article>
+    <article><h3>Built to be safe</h3><p>CSRF protection, rate limits, hashed passwords, spam trap and escaped output.</p></article>
+    <article><h3>Ready to grow</h3><p>SQLite today, MySQL or Postgres by changing one setting.</p></article>
+  </div>
+</section>
+
+<section id="about" class="wrap split">
+  <div><h2>About the project</h2></div>
+  <p>MessageBridge is a full-stack Flask project that connects a public contact form to a private admin inbox and a Telegram bot. It was built to show real-world practices: layered architecture, an ORM, an external API integration with graceful failure, authentication and automated tests.</p>
+</section>
+
+<section id="faq" class="wrap">
+  <h2>FAQ</h2>
+  <details><summary>Where does my message go?</summary><p>It is stored securely and forwarded to the administrator’s Telegram chat.</p></details>
+  <details><summary>Will I get a reply?</summary><p>Yes. The administrator replies to the email address you provide.</p></details>
+  <details><summary>Is my email shared publicly?</summary><p>No. It is only visible to the administrator.</p></details>
+  <details><summary>What if Telegram is down?</summary><p>Your message is still saved, and delivery can be retried later.</p></details>
+</section>
+</main>
+<footer class="wrap foot"><span>© MessageBridge</span>
+<span><a href="https://t.me/" rel="noopener">Telegram</a> <a href="https://github.com/" rel="noopener">GitHub</a> <a href="https://linkedin.com/" rel="noopener">LinkedIn</a> <a href="{{ url_for('auth.login') }}">Admin</a></span></footer>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/contact.js') }}"></script>{% endblock %}

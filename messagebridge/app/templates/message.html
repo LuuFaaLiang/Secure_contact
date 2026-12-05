@@ -1,0 +1,18 @@
+{% extends "admin_base.html" %}
+{% block title %}{{ m.subject }} · MessageBridge{% endblock %}
+{% block content %}
+<a href="{{ url_for('admin.messages') }}">← All messages</a>
+<div class="card detail">
+  <h1>{{ m.subject }}</h1>
+  <p class="muted">{{ m.sender_name }} · <a href="mailto:{{ m.sender_email }}">{{ m.sender_email }}</a> · {{ m.category }} · {{ m.created_at.strftime('%Y-%m-%d %H:%M') }} UTC</p>
+  <p><span class="pill {{ m.status }}">{{ m.status }}</span> <span class="pill tg-{{ m.telegram_status }}">Telegram {{ m.telegram_status }}</span>
+  {% if m.telegram_error %}<small class="bad">{{ m.telegram_error }}</small>{% endif %}</p>
+  <div class="body">{{ m.message_content }}</div>
+  <div class="row">
+    {% for s, label in (('unread','Mark unread'),('read','Mark read'),('resolved','Mark resolved')) if s != m.status %}
+    <form method="post" action="{{ url_for('admin.set_status', mid=m.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="status" value="{{ s }}"><button class="btn ghost">{{ label }}</button></form>{% endfor %}
+    {% if m.telegram_status != 'sent' %}<form method="post" action="{{ url_for('admin.retry', mid=m.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn ghost">Retry Telegram</button></form>{% endif %}
+    <form method="post" action="{{ url_for('admin.delete', mid=m.id) }}" data-confirm="Delete this message permanently?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn danger">Delete</button></form>
+  </div>
+</div>
+{% endblock %}
